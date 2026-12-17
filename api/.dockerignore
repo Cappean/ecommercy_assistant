@@ -1,3 +1,4 @@
+.git
 .env
 .env.*
 .venv
@@ -7,3 +8,8 @@
 .ruff_cache
 .logs
 uploads
+tests
+evals
+uv.lock
+Dockerfile
+.dockerignore

@@ -4,6 +4,10 @@ import sys
 from app.db.session import SessionLocal
 from app.models import UserRole
 from app.services.bootstrap import ensure_bootstrap_user
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 
 def main() -> int:

@@ -1,8 +1,11 @@
-.env
-.env.*
+.git
 node_modules
 .next
 out
-.logs
-.next-courseware-*.log
+.env
+.env.*
 npm-debug.log*
+tsconfig.tsbuildinfo
+.logs
+Dockerfile
+.dockerignore

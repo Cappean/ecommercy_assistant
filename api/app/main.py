@@ -45,3 +45,7 @@ app.include_router(model_settings.router, prefix="/api/v1")
 app.include_router(users.router, prefix="/api/v1")
 app.include_router(workspace.router, prefix="/api/v1")
 app.mount("/uploads", StaticFiles(directory=uploads_dir), name="uploads")
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("app.main:app", host="127.0.0.1", port=8888, reload=True)

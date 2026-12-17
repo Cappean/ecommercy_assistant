@@ -96,8 +96,9 @@ def _signing_signature(
     string_to_sign: str,
 ) -> str:
     """signingsignature，统一主流程中的格式、默认值和异常边界。"""
-    # 按“输入归一化 → 业务校验 → 状态或持久化”推进，异常不得留下半完成结果。
-    key = _hmac(f"VOLC{secret_key}".encode("utf-8"), short_date)
+    # 派生密钥用裸 Secret Access Key 起算（火山 V4 不做 AWS4 那样的前缀），
+    # 前缀会让 CanonicalRequest 一致而签名不一致，服务端只回 SignatureDoesNotMatch。
+    key = _hmac(secret_key.encode("utf-8"), short_date)
     key = _hmac(key, region)
     key = _hmac(key, service)
     key = _hmac(key, "request")

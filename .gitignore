@@ -11,3 +11,5 @@ uploads/
 *.tar.gz
 web.old-create-next-app/
 api.old-skeleton/
+
+*.egg-info
