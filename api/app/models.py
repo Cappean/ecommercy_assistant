@@ -12,6 +12,9 @@ class Base(DeclarativeBase):
 
 class Platform(StrEnum):
     # 平台枚举保持多平台扩展，业务代码不能把商品、店铺或 SKU 概念绑定到单一平台。
+    '''
+    StrEnum ，枚举对象的特殊性就是，它会根据传进来的字符串，反差出来对应的枚举对象。
+    '''
     DOUYIN = "douyin"
     TAOBAO = "taobao"
     TMALL = "tmall"

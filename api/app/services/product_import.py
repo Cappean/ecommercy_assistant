@@ -97,7 +97,11 @@ def import_products(db: Session, csv_text: str) -> list[ProductImportRowResult]:
 
 
 def _read_csv_rows(csv_text: str) -> list[tuple[int, dict[str, str]]]:
-    """读取csv行，统一主流程中的格式、默认值和异常边界。"""
+    """读取csv行，统一主流程中的格式、默认值和异常边界。
+        说人话就是：把csv去掉表头，然后每一行的数据都去掉空格和空值。
+        最后汇总出来一个列表：
+        列表里每一项都是一个元组，元组里有两个值，第一个值是行号，第二个值是这一行的数据。
+    """
     # 按“输入归一化 → 业务校验 → 状态或持久化”推进，异常不得留下半完成结果。
     reader = csv.DictReader(StringIO(csv_text.lstrip("\ufeff")))
     rows: list[tuple[int, dict[str, str]]] = []
@@ -164,7 +168,9 @@ def _get_or_create_store(db: Session, store_name: str | None, platform: Platform
 
 
 def _value(row: dict[str, str], *keys: str) -> str:
-    """值，统一主流程中的格式、默认值和异常边界。"""
+    """值，统一主流程中的格式、默认值和异常边界。说人话，从row 中把后面的这个参数对应的值拿出来。
+    keys 是可变位置参数，接收任意数量位置参数，封装成元组。
+    """
     # 按“输入归一化 → 业务校验 → 状态或持久化”推进，异常不得留下半完成结果。
     for key in keys:
         value = row.get(key)
