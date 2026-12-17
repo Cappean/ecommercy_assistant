@@ -51,19 +51,24 @@ export function CsvImportPanel({
   /** 处理处理文件change交互，维护必要状态并把副作用交给受控路由或后端 API。 */
   async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
+    // 复位 input.value，让同一文件再次选择时也能触发 onChange。
+    event.target.value = "";
     setResult(null);
     setError(null);
     if (!file) {
       setCsvText("");
       return;
     }
-    setCsvText(await file.text());
+    const text = await file.text();
+    setCsvText(text);
+    // commit=false 只预览不写库，选完文件直接出结果，省掉手动点“预览”。
+    await submitImport(false, text);
   }
 
   /** 处理提交导入交互，维护必要状态并把副作用交给受控路由或后端 API。 */
-  async function submitImport(commit: boolean) {
+  async function submitImport(commit: boolean, text = csvText) {
     // 导入中心采用“预览 -> 确认导入”两段式，commit=false 不写库，避免表格错误直接污染数据。
-    if (!csvText.trim()) {
+    if (!text.trim()) {
       setError("请先选择商品 CSV 文件。");
       return;
     }
@@ -73,7 +78,7 @@ export function CsvImportPanel({
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ csv_text: csvText, commit }),
+        body: JSON.stringify({ csv_text: text, commit }),
       });
       if (!response.ok) {
         throw new Error("导入请求失败");
@@ -102,7 +107,7 @@ export function CsvImportPanel({
             className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-400"
           >
             {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
-            预览
+            重新预览
           </button>
           <button
             type="button"
