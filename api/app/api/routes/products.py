@@ -199,7 +199,8 @@ def ensure_generated_asset_belongs_to_product(
 
 
 def ensure_store_exists(db: Session, store_id: int | None) -> None:
-    """处理确保店铺exists接口；完成身份、Workspace、资源归属和输入校验后返回结构化结果。"""
+    """处理确保店铺exists接口；完成身份、Workspace、资源归属和输入校验后返回结构化结果。
+    说人话就是确保店铺存在"""
     # 先完成认证、Workspace 与资源归属校验，再进入会产生副作用的服务调用。
     if store_id is None:
         return
@@ -335,7 +336,12 @@ def update_product(
     db: SessionDep,
     _current_user: Annotated[User, Depends(require_edit_permission)],
 ) -> Product:
-    """处理更新商品接口；完成身份、Workspace、资源归属和输入校验后返回结构化结果。"""
+    """处理更新商品接口；完成身份、Workspace、资源归属和输入校验后返回结构化结果。
+    patch 意思是部分更新字段，只修改客户端提交的字段，而不是替换整个资源。
+    我擦！！！传进来的字段是被pydantic 自动校验，然后格式不对，触发了422！
+    你可以点到，payload: ProductUpdate , 然后看product_url 这个是HTTPurl ，这个不是自己规定的。
+    而是fastAPI给你带的！！！会自动校验格式的。
+    """
     # 先完成认证、Workspace 与资源归属校验，再进入会产生副作用的服务调用。
     product = get_product_or_404(db, product_id)
     ensure_store_exists(db, payload.store_id)

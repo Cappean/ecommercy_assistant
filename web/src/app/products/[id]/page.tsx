@@ -11,6 +11,7 @@ import {
   Megaphone,
   RefreshCw,
   Video,
+  X,
 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -85,6 +86,8 @@ type ProductDetailPageProps = {
     performance?: string;
     sku?: string;
     tab?: string;
+    product?: string;
+    reason?: string;
   }>;
 };
 
@@ -208,6 +211,35 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
         <section className="grid gap-6 lg:grid-cols-[420px_1fr]">
           <div className="grid gap-6">
             <div className="rounded-md border border-slate-200 bg-white p-6">
+              {resolvedSearchParams?.reason ? (
+                <div
+                  role="alert"
+                  className="mb-4 flex items-start justify-between gap-3 rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700"
+                >
+                  <span>{resolvedSearchParams.reason}</span>
+                  <Link
+                    href={`/products/${product.id}?tab=overview`}
+                    aria-label="关闭提示"
+                    className="rounded p-1 text-rose-600 transition hover:bg-rose-100 hover:text-rose-800"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              ) : resolvedSearchParams?.product === "saved" ? (
+                <div
+                  role="status"
+                  className="mb-4 flex items-start justify-between gap-3 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700"
+                >
+                  <span>已保存修改</span>
+                  <Link
+                    href={`/products/${product.id}?tab=overview`}
+                    aria-label="关闭提示"
+                    className="rounded p-1 text-emerald-600 transition hover:bg-emerald-100 hover:text-emerald-800"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              ) : null}
               <ProductEditForm product={product} canEdit={canEdit} />
             </div>
             <div className="rounded-md border border-slate-200 bg-white p-6">

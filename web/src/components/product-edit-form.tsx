@@ -72,6 +72,7 @@ export function ProductEditForm({ canEdit = true, product }: ProductEditFormProp
             defaultValue={product.price ?? ""}
             className="mt-2 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
           />
+          <span className="mt-1 block text-xs text-slate-500">只能填数字，最多两位小数，例如 199 或 199.00（不要带 ¥ 或逗号）</span>
         </label>
 
         <label className="block">
@@ -82,6 +83,7 @@ export function ProductEditForm({ canEdit = true, product }: ProductEditFormProp
             defaultValue={product.cost ?? ""}
             className="mt-2 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
           />
+          <span className="mt-1 block text-xs text-slate-500">只能填数字，最多两位小数，例如 199 或 199.00（不要带 ¥ 或逗号）</span>
         </label>
       </div>
 
@@ -111,6 +113,7 @@ export function ProductEditForm({ canEdit = true, product }: ProductEditFormProp
           defaultValue={product.product_url ?? ""}
           className="mt-2 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-950 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
         />
+        <span className="mt-1 block text-xs text-slate-500">需以 http:// 或 https:// 开头，例如 https://item.jd.com/1000.html</span>
       </label>
 
       {canEdit ? (
