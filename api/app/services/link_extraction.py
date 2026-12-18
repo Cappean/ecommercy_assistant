@@ -257,9 +257,11 @@ def extract_competitor_profile(html: str, page_url: str) -> LinkProfile:
 
 
 def _validate_public_url(url: str) -> None:
-    """校验公开链接URL，统一主流程中的格式、默认值和异常边界。"""
+    """校验公开链接URL，统一主流程中的格式、默认值和异常边界。
+    然后就是防止SSRF攻击技巧：防止用户提交的公开链接解析到本机、内网、链路本地或保留地址。"""
     # 按“输入归一化 → 业务校验 → 状态或持久化”推进，异常不得留下半完成结果。
     parsed = urlparse(url)
+    #urlparse 是外部库统一提供的，把传进来的url 统一变成标准的六个元素元组
     if parsed.scheme not in {"http", "https"} or not parsed.hostname:
         raise LinkExtractionError("只支持 http/https 商品链接")
 
@@ -275,6 +277,7 @@ def _validate_public_url(url: str) -> None:
     for address in addresses:
         ip = ipaddress.ip_address(address[4][0])
         # SSRF 防护：用户提交的公开链接不得解析到本机、内网、链路本地或保留地址。
+        # 为什么需要遍历，因为一个域名可能对应多个ip，攻击者可能在前几个解析正常，最后图穷匕现
         if _is_blocked_address(ip):
             raise LinkExtractionError("不允许解析内网或保留地址")
 
@@ -331,7 +334,7 @@ def _extract_price(text: str) -> Decimal | None:
     return None
 
 
-def _extract_sales_hint(text: str) -> str | None:
+def _extract_sales_hint(text: str) -> str |None:
     """提取saleshint，统一主流程中的格式、默认值和异常边界。"""
     match = SALES_HINT_PATTERN.search(text)
     if not match:

@@ -519,7 +519,12 @@ def import_competitor_from_url(
     db: SessionDep,
     _current_user: Annotated[User, Depends(require_edit_permission)],
 ) -> Competitor:
-    """处理导入竞品fromURL接口；完成身份、Workspace、资源归属和输入校验后返回结构化结果。"""
+    """处理导入竞品fromURL接口；完成身份、Workspace、资源归属和输入校验后返回结构化结果。
+    用了一个解析的爬虫。。。但是现在哪怕不是爬虫，你进商品主页，你都得登录了，，所以这个纯纯自己写着玩。。。
+    草了！！！！！！！！！！！！！！！！！！！！！！！！！！！！
+
+    狗屎！！！！这个接口一个调用的人也没有，极度怀疑是用来测接口单独能不能跑通的。
+    """
     # 先完成认证、Workspace 与资源归属校验，再进入会产生副作用的服务调用。
     get_product_or_404(db, product_id)
 
@@ -552,7 +557,11 @@ def create_competitor_url_import_task(
     db: SessionDep,
     _current_user: Annotated[User, Depends(require_edit_permission)],
 ) -> PublicLinkParseTask:
-    """处理创建竞品URL导入任务接口；完成身份、Workspace、资源归属和输入校验后返回结构化结果。"""
+    """处理创建竞品URL导入任务接口；完成身份、Workspace、资源归属和输入校验后返回结构化结果。
+    这个人家才是真正的解析任务的接口，看到没有！！！！！！！！！
+    但是没有实现。。。那个enqueue 只是同步的写了一个“在处理了”，然后就没了。也没有真正在处理。。。
+    """
+    # TODO 把这个异步的链接解析给完成了吧。
     product = get_product_or_404(db, product_id)
     return enqueue_competitor_import_task(db, product, payload)
 
